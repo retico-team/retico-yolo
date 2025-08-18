@@ -10,6 +10,8 @@ from retico_vision.vision import ImageIU, DetectedObjectsIU
 class ObjectDetectionModule(AbstractModule):
 
     ULTRALYTICS_UPSTREAM = "https://docs.ultralytics.com/tasks/detect/"
+    MODEL_VER_OPTS = {8: 'v8', 10: 'v10', 11: '11', 12: '12'}
+    MODEL_SIZE_OPTS = ['n', 's', 'm', 'l', 'x']
     DEFAULT_MODEL_VERSION = 11
     DEFAULT_MODEL_SIZE = 'n'
     DEFAULT_MODEL_THRESHOLD = 0.5
@@ -42,31 +44,33 @@ class ObjectDetectionModule(AbstractModule):
         """
         super().__init__(**kwargs)
         
-        self.model_version = model_version
-        self.model_size = model_size
         self.model_name = model_name
-        model_ver_opts = {8: 'v8', 10: 'v10', 11: '11', 12: '12'}
-        model_size_opts = ['n', 's', 'm', 'l', 'x']
 
         if self.model_name is not None:
+            self.model_version = None
+            self.model_size = None
+
             try:
+                print(f"WARNING -- Initializing YOLO model with model_name: '{self.model_name}'. Only set model_name if you know what you're doing.")
                 self.model = YOLO(self.model_name)
-                warnings.warn(f"Using specified model_name: '{self.model_name}'. Only use model_name if you know what you're doing.")
-            except Exception:
-                self.model_version = model_ver_opts[self.DEFAULT_MODEL_VERSION]
+            except FileNotFoundError:
+                self.model_version = self.MODEL_VER_OPTS[self.DEFAULT_MODEL_VERSION]
                 self.model_size = self.DEFAULT_MODEL_SIZE
-                warnings.warn(f"Failed to get yolo model '{self.model_name}'.\nOnly use model_name if you know what you're doing.\nDefaulting to 'yolo{self.model_version}{self.model_size}.pt'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
+                warnings.warn(f"Failed to get yolo model '{self.model_name}'. Only use model_name if you know what you're doing. Defaulting to 'yolo{self.model_version}{self.model_size}.pt'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
                 self.model_name = f'yolo{self.model_version}{self.model_size}.pt'
         else:
-            if self.model_version not in model_ver_opts.keys():
-                self.model_version = model_ver_opts[self.DEFAULT_MODEL_VERSION]
-                warnings.warn(f"Model version not in version options.\nVersion options: {model_ver_opts.keys()}\nVersion defaulting to '{self.model_version}'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
-            else:
-                self.model_version = model_ver_opts[self.model_version]
+            self.model_version = model_version
+            self.model_size = model_size
 
-            if self.model_size not in model_size_opts:
+            if self.model_version not in self.MODEL_VER_OPTS.keys():
+                self.model_version = self.MODEL_VER_OPTS[self.DEFAULT_MODEL_VERSION]
+                warnings.warn(f"Model version not in version options.\nVersion options: {self.MODEL_VER_OPTS.keys()}\nVersion defaulting to '{self.model_version}'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
+            else:
+                self.model_version = self.MODEL_VER_OPTS[self.model_version]
+
+            if self.model_size not in self.MODEL_SIZE_OPTS:
                 self.model_size = self.DEFAULT_MODEL_SIZE
-                warnings.warn(f"Model size not in size options.\nSize options: {model_size_opts}\nSize defaulting to '{self.model_size}'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
+                warnings.warn(f"Model size not in size options.\nSize options: {self.MODEL_SIZE_OPTS}\nSize defaulting to '{self.model_size}'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
 
             self.model_name = f'yolo{self.model_version}{self.model_size}.pt'
 

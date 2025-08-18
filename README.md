@@ -32,7 +32,7 @@ from retico_vision.vision import WebcamModule
 from retico_yolo import ObjectDetectionModule
 
 webcam = WebcamModule()
-yolo = ObjectDetectionModule()
+yolo = ObjectDetectionModule(model_version=11, model_size='n')
 debug = DebugModule()
 
 webcam.subscribe(yolo)
