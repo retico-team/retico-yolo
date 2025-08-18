@@ -1,5 +1,5 @@
 # retico-yolo
-A ReTiCo module for ultralytics' [YOLO object detection models](https://docs.ultralytics.com/tasks/detect).  
+A Retico module for ultralytics' [YOLO object detection models](https://docs.ultralytics.com/tasks/detect).  
 
 ---
 
