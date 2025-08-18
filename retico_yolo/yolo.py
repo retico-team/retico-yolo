@@ -64,19 +64,19 @@ class ObjectDetectionModule(AbstractModule):
 
             if self.model_version not in self.MODEL_VER_OPTS.keys():
                 self.model_version = self.MODEL_VER_OPTS[self.DEFAULT_MODEL_VERSION]
-                warnings.warn(f"Model version not in version options.\nVersion options: {self.MODEL_VER_OPTS.keys()}\nVersion defaulting to '{self.model_version}'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
+                warnings.warn(f"Model version not in version options. Version options: {self.MODEL_VER_OPTS.keys()} Version defaulting to '{self.model_version}'. See {self.ULTRALYTICS_UPSTREAM} for more info.")
             else:
                 self.model_version = self.MODEL_VER_OPTS[self.model_version]
 
             if self.model_size not in self.MODEL_SIZE_OPTS:
                 self.model_size = self.DEFAULT_MODEL_SIZE
-                warnings.warn(f"Model size not in size options.\nSize options: {self.MODEL_SIZE_OPTS}\nSize defaulting to '{self.model_size}'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
+                warnings.warn(f"Model size not in size options. Size options: {self.MODEL_SIZE_OPTS} Size defaulting to '{self.model_size}'. See {self.ULTRALYTICS_UPSTREAM} for more info.")
 
             self.model_name = f'yolo{self.model_version}{self.model_size}.pt'
 
         if thresh < 0 or thresh > 1:
             self.thresh = self.DEFAULT_MODEL_THRESHOLD
-            warnings.warn(f"Invalid threshold value.\nValid range: [0.0, 1.0]\nDefaulting to '{self.thresh}'.")
+            warnings.warn(f"Invalid threshold value. Valid range: [0.0, 1.0] Defaulting to '{self.thresh}'.")
         else:
             self.thresh = thresh
 
