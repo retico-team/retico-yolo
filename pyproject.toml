@@ -2,9 +2,6 @@
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools.dynamic]
-version = {attr = "retico_yolo.__version__"}
-
 [project]
 name = "retico-yolo"
 dynamic = ["version"]
@@ -24,3 +21,6 @@ readme = "README.md"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
 keywords = ["real-time", "YOLO", "object detection", "computer vision"]
+
+[tool.setuptools.dynamic]
+version = {attr = "retico_yolo.__version__"}
