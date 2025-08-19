@@ -3,13 +3,15 @@ A Retico module for ultralytics' [YOLO object detection models](https://docs.ult
 
 ---
 
-## Requirements
-This module relies on [retico-vision](https://github.com/retico-team/retico-vision).
+## Requirements and Installation
+This module relies on [retico-core](https://github.com/retico-team/retico-core) and 
+[retico-vision](https://github.com/retico-team/retico-vision).
 
-Required packages:  
+Required packages:
 - ultralytics
 
-`pip install ultralytics`
+Optionally, install the retico-yolo package using:  
+`pip install git+https://github.com/retico-team/retico-yolo.git`
 
 ---
 
