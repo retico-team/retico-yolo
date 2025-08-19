@@ -32,9 +32,14 @@ class ObjectDetectionModule(AbstractModule):
     def output_iu():
         return DetectedObjectsIU
 
-    def __init__(self, model_version: int = DEFAULT_MODEL_VERSION, model_size: str = DEFAULT_MODEL_SIZE, thresh: float = DEFAULT_MODEL_THRESHOLD, model_name: str = None, **kwargs):
+    def __init__(self, model_version: int = DEFAULT_MODEL_VERSION, model_size: str = DEFAULT_MODEL_SIZE,
+                 thresh: float = DEFAULT_MODEL_THRESHOLD, model_name: str = None, **kwargs):
         """
-        Initialize the Object Detection Module
+        Initializes a YOLO Object Detection Module.
+
+        Usage example for yolo11n.pt:
+
+        yolo = ObjectDetectionModule(model_version=11, model_size='n', thresh=0.5)
 
         Args:
             model_version (int): The model version number to use.
@@ -46,31 +51,39 @@ class ObjectDetectionModule(AbstractModule):
         
         self.model_name = model_name
 
-        if self.model_name is not None:
+
+        if self.model_name is not None:  # Ignore provided model options and use model_name directly. !!Experimental!!
             self.model_version = None
             self.model_size = None
 
-            try:
-                print(f"WARNING -- Initializing YOLO model with model_name: '{self.model_name}'. Only set model_name if you know what you're doing.")
+            try:  # try to initialize YOLO model using given model_name
+                print(f"WARNING -- Initializing YOLO model with model_name: '{self.model_name}'. "
+                      "Only set model_name if you know what you're doing.")
                 self.model = YOLO(self.model_name)
-            except FileNotFoundError:
+            except FileNotFoundError:  # set default model name because given model_name failed
                 self.model_version = self.MODEL_VER_OPTS[self.DEFAULT_MODEL_VERSION]
                 self.model_size = self.DEFAULT_MODEL_SIZE
-                warnings.warn(f"Failed to get yolo model '{self.model_name}'. Only use model_name if you know what you're doing. Defaulting to 'yolo{self.model_version}{self.model_size}.pt'.\nSee {self.ULTRALYTICS_UPSTREAM} for more info.")
+                warnings.warn(f"Failed to get yolo model '{self.model_name}'. "
+                              "Only use model_name if you know what you're doing. "
+                              f"Defaulting to 'yolo{self.model_version}{self.model_size}.pt'. "
+                              f"See {self.ULTRALYTICS_UPSTREAM} for more info.")
                 self.model_name = f'yolo{self.model_version}{self.model_size}.pt'
-        else:
+        else:  # Initialize YOLO model using provided model options.
             self.model_version = model_version
             self.model_size = model_size
 
             if self.model_version not in self.MODEL_VER_OPTS.keys():
                 self.model_version = self.MODEL_VER_OPTS[self.DEFAULT_MODEL_VERSION]
-                warnings.warn(f"Model version not in version options. Version options: {self.MODEL_VER_OPTS.keys()} Version defaulting to '{self.model_version}'. See {self.ULTRALYTICS_UPSTREAM} for more info.")
+                warnings.warn(f"Model version not in version options. Version options: {self.MODEL_VER_OPTS.keys()} "
+                              f"Version defaulting to '{self.model_version}'. "
+                              f"See {self.ULTRALYTICS_UPSTREAM} for more info.")
             else:
                 self.model_version = self.MODEL_VER_OPTS[self.model_version]
 
             if self.model_size not in self.MODEL_SIZE_OPTS:
                 self.model_size = self.DEFAULT_MODEL_SIZE
-                warnings.warn(f"Model size not in size options. Size options: {self.MODEL_SIZE_OPTS} Size defaulting to '{self.model_size}'. See {self.ULTRALYTICS_UPSTREAM} for more info.")
+                warnings.warn(f"Model size not in size options. Size options: {self.MODEL_SIZE_OPTS} "
+                              f"Size defaulting to '{self.model_size}'. See {self.ULTRALYTICS_UPSTREAM} for more info.")
 
             self.model_name = f'yolo{self.model_version}{self.model_size}.pt'
 
@@ -90,6 +103,7 @@ class ObjectDetectionModule(AbstractModule):
                 self.queue.append(iu)
     
     def _detector_thread(self):
+        """Inference loop for getting detections and producing update messages."""
         while self._detector_thread_active:
             if len(self.queue) == 0:
                 time.sleep(0.5)

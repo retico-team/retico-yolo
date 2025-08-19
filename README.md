@@ -33,7 +33,7 @@ from retico_yolo import ObjectDetectionModule
 
 webcam = WebcamModule()
 yolo = ObjectDetectionModule(model_version=11, model_size='n')
-debug = DebugModule()
+debug = DebugModule(print_payload_only=True)
 
 webcam.subscribe(yolo)
 yolo.subscribe(debug)
