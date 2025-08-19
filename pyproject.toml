@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retico-yolo"
+dynamic = ["version"]
+dependencies = [
+#    "retico-core",
+#    "retico-vision",
+    "ultralytics",
+]
+requires-python = ">= 3.8"
+authors = [
+    {name = "Casey Kennington"},
+    {name = "Josue Torres-Fonseca"},
+    {name = "Porter Rigby"},
+]
+description = "A Retico YOLO module."
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+keywords = ["real-time", "YOLO", "object detection", "computer vision"]
