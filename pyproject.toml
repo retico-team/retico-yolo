@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=80", "setuptools-scm[simple]>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "retico-yolo"
-version = "1.0.0"
+dynamic = ["version"]
 dependencies = [
-#    "retico-core",
-#    "retico-vision",
+    "retico-core>=2.0.0",
+    "retico-vision",
     "ultralytics",
 ]
 requires-python = ">= 3.8"
@@ -21,3 +21,9 @@ readme = "README.md"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
 keywords = ["real-time", "YOLO", "object detection", "computer vision"]
+
+[project.urls]
+Repository = "https://github.com/retico-team/retico-yolo"
+
+[tool.setuptools_scm]
+version_file = "retico_yolo/version.py"

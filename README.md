@@ -3,32 +3,40 @@ A Retico module for ultralytics' [YOLO object detection models](https://docs.ult
 
 ---
 
-## Requirements and Installation
-This module relies on [retico-core](https://github.com/retico-team/retico-core) and 
-[retico-vision](https://github.com/retico-team/retico-vision).
+## Installation and Requirements
 
-Required packages:
-- ultralytics
+To use the YOLO module you first need to install the retico-yolo package:
+* Install retico-yolo:
+```pip install retico-yolo```
 
-Optionally, install the retico-yolo package using:  
-`pip install git+https://github.com/retico-team/retico-yolo.git`
+  or, for the latest development version from GitHub:
+```pip install git+https://github.com/retico-team/retico-yolo.git```
+
+The model weights are downloaded by Ultralytics the first time a model is used.
+
+---
+
+## Modules
+
+### `ObjectDetectionModule`
+Subscribes to `ImageIU` and outputs `DetectedObjectsIU` with the bounding boxes of the detected objects. No IU is sent for images where nothing is detected.
+
+**Model versions:** `8`, `10`, `11`, `12`
+
+**Model sizes:** `'n'`, `'s'`, `'m'`, `'l'`, `'x'`
+
+#### Arguments:
+* `model_version` (int): the YOLO version to use; defaults to `11`
+* `model_size` (str): the size of the model; defaults to `'n'`
+* `thresh` (float): the confidence threshold for a detection, between `0` and `1`; defaults to `0.5`
+* `model_name` (str): the exact Ultralytics model to load, which overrides `model_version` and `model_size`; defaults to `None`
 
 ---
 
 ## Example
+**Note:** The example uses `WebcamModule` from [retico-vision](https://github.com/retico-team/retico-vision) and `DebugModule` from `retico_core`.
+
 ```python
-import sys, os
-
-prefix = '<path-to-retico-module-repositories>'
-
-os.environ['RETICO'] = prefix + "retico-core"
-os.environ['RETICOV'] = prefix + "retico-vision"
-os.environ['YOLO'] = prefix + "retico-yolo"
-
-sys.path.append(os.environ['RETICO'])
-sys.path.append(os.environ['RETICOV'])
-sys.path.append(os.environ['YOLO'])
-
 from retico_core.debug import DebugModule
 from retico_vision.vision import WebcamModule
 from retico_yolo import ObjectDetectionModule
